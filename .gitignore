@@ -1,0 +1,12 @@
+# Python and Django development files
+__pycache__/
+*.py[cod]
+*.sqlite3
+.venv/
+venv/
+django_app/.venv/
+django_app/venv/
+.env
+
+# Incomplete nested checkout; keep separate from this repository
+/Travoproject/

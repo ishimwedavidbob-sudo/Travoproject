@@ -1,58 +1,38 @@
-// File: js/forms.js
-
-//uko umukiriya azajya akora form wongeyeho na experience ashaka
+// Client-side checks for the original static prototype.
+// The Django version in django_app/ performs the actual database save.
 document.addEventListener("DOMContentLoaded", function () {
   var form = document.querySelector(".booking-form");
+  if (!form) return;
+
+  var experienceField = form.querySelector("select[name='experience']");
+  var params = new URLSearchParams(window.location.search);
+  var requestedExperience = params.get("experience");
+  if (experienceField && requestedExperience) {
+    Array.from(experienceField.options).forEach(function (option) {
+      if (option.value === requestedExperience) option.selected = true;
+    });
+  }
+
   form.addEventListener("submit", function (event) {
+    var checkin = form.querySelector("[name='checkin']");
+    var checkout = form.querySelector("[name='checkout']");
+    if (checkin && checkout && checkin.value && checkout.value <= checkin.value) {
+      event.preventDefault();
+      checkout.setCustomValidity("Check-out must be after check-in.");
+      checkout.reportValidity();
+      return;
+    }
+    if (checkout) checkout.setCustomValidity("");
+    // The static HTML preview has no server. Avoid claiming the booking was saved.
     event.preventDefault();
-    var destination = form.destination.value;
-    var checkin = form.checkin.value;
-    var checkout = form.checkout.value;
-    var name = form.name.value;
-    var email = form.email.value;
-    var experienceField = form.querySelector("select[name='experience']");
-    var experience = experienceField ? experienceField.value : "";
-
-    // hano ni uguconfirmainga niba umu user akoresheje form yuzuye neza
-    if (destination === "" || checkin === "" || checkout === "" || name === "" || email === "") {
-      alert("Please fill in all required fields.");
-      return;
-    }
-
-    // kureba niba check-out yayishyizemo neza
-    if (new Date(checkin) >= new Date(checkout)) {
-      alert("Check-out date must be after check-in date.");
-      return;
-    }
-    var message = "Booking successful! 🎉\n\n" +
-                  "Thank you, " + name + ".\n" +
-                  "Destination: " + destination + "\n" +
-                  "Check-in: " + checkin + "\n" +
-                  "Check-out: " + checkout + "\n" +
-                  "Email: " + email + "\n" +
-                  "Experience: " + (experience !== "" ? experience : "None selected") + "\n\n" +
-                  "We’ll contact you soon with details.";
-
-    alert(message);
-    form.reset();
+    window.alert("This static preview does not save bookings. Run the Django app in django_app to submit a real booking.");
   });
-  var inputs = form.querySelectorAll("input, select, textarea");
-  inputs.forEach(function (input) {
-    input.addEventListener("focus", function () {
-      input.style.backgroundColor = "#e6f7ff"; lightblue
-    });
-    input.addEventListener("blur", function () {
-      input.style.backgroundColor = "";
-    });
-  });
-  var addButtons = document.querySelectorAll(".add-experience");
-  addButtons.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var chosen = btn.getAttribute("data-experience");
-      if (experienceField) {
-        experienceField.value = chosen; // auto-select in form
-      }
-      alert("✅ " + chosen + " has been added to your booking form!");
+
+  document.querySelectorAll(".add-experience").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var chosen = button.getAttribute("data-experience");
+      var bookingUrl = "forms.html?experience=" + encodeURIComponent(chosen);
+      window.location.href = bookingUrl;
     });
   });
 });

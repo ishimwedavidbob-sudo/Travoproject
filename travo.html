@@ -36,10 +36,10 @@
     <h2>Top Destinations</h2>
 
     <div class="card">
-      <img src="pics/eiffel.jpg" alt="Eiffel Tower">
-      <h3>France</h3>
-      <p>Eiffel Tower</p>
-      <p>Hotels, Apartments</p>
+      <img src="pics/akagera.jpg" alt="Akagera National Park">
+      <h3>Rwanda</h3>
+      <p>Akagera National Park</p>
+      <p>Safari Lodges, Campsites</p>
     </div>
 
     <div class="card">
@@ -50,10 +50,10 @@
     </div>
 
     <div class="card">
-      <img src="pics/fuji.jpg" alt="Mount Fuji">
-      <h3>Japan</h3>
-      <p>Mount Fuji</p>
-      <p>Ryokan, Hotels</p>
+      <img src="pics/lakekivu.jpg" alt="Lake Kivu">
+      <h3>Rwanda</h3>
+      <p>Lake Kivu</p>
+      <p>Lakeside Resorts, Hotels</p>
     </div>
   </section>
 
@@ -61,12 +61,13 @@
   <section class="booking">
     <h2>Book Your Trip</h2>
     <form>
-      <input type="text" placeholder="Your Name">
-      <input type="email" placeholder="Your Email"><br>
-      <input type="text" placeholder="Destination">
-      <input type="date"><br>
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required><br>
+      <input type="text" name="destination" placeholder="Destination" required>
+      <input type="date" name="checkin" required><br>
       <button type="submit">Book Now</button>
     </form>
+  </section>
   <!-- authentic experiences -->
   <section class="experiences">
     <h2>Authentic Rwanda Experiences</h2>
@@ -88,15 +89,15 @@
 
     <div class="experience-card">
       <img src="pics/nyamirambo.jpg" alt="Nyamirambo Tour">
-      <h3>Nyamirambo Women’s Center Tour</h3>
+      <h3>Nyamirambo Neighborhood Tour</h3>
       <p>Walk through Kigali’s vibrant neighborhood with local guides.</p>
-      <button class="add-experience" data-experience="Nyamirambo Tour">Add to Booking</button>
+      <button class="add-experience" data-experience="Nyamirambo Neighborhood Tour">Add to Booking</button>
     </div>
     <div class="experience-card">
       <img src="pics/kwitaIzina.jpg" alt="KWITA IZINA Ceremony">
-      <h3>Rwandan KWITA IZINA Ceremony</h3>
+      <h3>Kwita Izina Ceremony</h3>
       <p>Experience the traditional KWITA IZINA ceremony and its cultural significance.</p>
-      <button class="add-experience" data-experience="Rwandan KWITA IZINA Ceremony">Add to Booking</button>
+      <button class="add-experience" data-experience="Kwita Izina Ceremony">Add to Booking</button>
     </div>
     
   </section>
@@ -134,8 +135,7 @@
     </p>
   </footer>
 
-</body>
 <script src="js/travo.js"></script>
 <script src="js/experience.js"></script>
-
+</body>
 </html>
